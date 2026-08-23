@@ -19,12 +19,7 @@
 
     <style>
 
-        /* =====================================================
-           FUNDO DA PÁGINA
-        ===================================================== */
-
         body {
-
             background:
                 linear-gradient(
                     135deg,
@@ -32,40 +27,25 @@
                     #f5f7fb 45%,
                     #ffffff 100%
                 );
-
         }
 
 
-        /* =====================================================
-           CABEÇALHO
-        ===================================================== */
-
         .machines-page-header {
-
             margin-bottom: 30px;
-
         }
 
 
         .machines-page-header h1 {
-
             font-size: 32px;
-
             font-weight: 800;
-
             letter-spacing: -0.5px;
-
             margin-bottom: 8px;
-
         }
 
 
         .machines-page-header p {
-
             color: #737373;
-
             font-size: 14px;
-
         }
 
 
@@ -103,8 +83,6 @@
 
             overflow: hidden;
 
-            cursor: pointer;
-
             box-shadow:
                 0 8px 30px
                 rgba(31, 20, 60, .06);
@@ -133,7 +111,7 @@
 
 
         /* =====================================================
-           ÁREA SUPERIOR
+           IMAGEM
         ===================================================== */
 
         .machine-image {
@@ -175,8 +153,6 @@
 
             background:
                 rgba(124, 58, 237, .08);
-
-            filter: blur(3px);
 
         }
 
@@ -220,9 +196,7 @@
         ===================================================== */
 
         .machine-content {
-
             padding: 22px;
-
         }
 
 
@@ -253,7 +227,7 @@
 
 
         /* =====================================================
-           RODAPÉ DO CARD
+           FOOTER
         ===================================================== */
 
         .machine-footer {
@@ -294,8 +268,6 @@
             font-size: 11px;
 
             font-weight: 800;
-
-            letter-spacing: .3px;
 
         }
 
@@ -340,15 +312,6 @@
         }
 
 
-        .machine-status.online .status-dot {
-
-            box-shadow:
-                0 0 0 4px
-                rgba(22, 163, 74, .10);
-
-        }
-
-
         /* =====================================================
            SETA
         ===================================================== */
@@ -375,24 +338,6 @@
 
             font-size: 19px;
 
-            transition:
-                .2s;
-
-        }
-
-
-        .machine-card:hover
-        .machine-arrow {
-
-            background:
-                #7c3aed;
-
-            color:
-                white;
-
-            transform:
-                translateX(3px);
-
         }
 
 
@@ -414,15 +359,9 @@
 
 
         .machine-last-request strong {
-
             color: #525252;
-
         }
 
-
-        /* =====================================================
-           TEMPO
-        ===================================================== */
 
         .machine-time {
 
@@ -431,6 +370,62 @@
             color: #a3a3a3;
 
             font-size: 10px;
+
+        }
+
+
+        /* =====================================================
+           BOTÃO CRÉDITO REMOTO
+        ===================================================== */
+
+        .remote-credit-button {
+
+            width: 100%;
+
+            height: 45px;
+
+            margin-top: 16px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #6d28d9
+                );
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+        }
+
+
+        .remote-credit-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(124, 58, 237, .25);
+
+        }
+
+
+        .remote-credit-button:active {
+
+            transform:
+                translateY(0);
 
         }
 
@@ -483,10 +478,7 @@
         @keyframes machinesSpin {
 
             to {
-
-                transform:
-                    rotate(360deg);
-
+                transform: rotate(360deg);
             }
 
         }
@@ -509,10 +501,6 @@
             padding: 70px 30px;
 
             text-align: center;
-
-            box-shadow:
-                0 8px 30px
-                rgba(0,0,0,.04);
 
         }
 
@@ -589,6 +577,307 @@
 
 
         /* =====================================================
+           POPUP
+        ===================================================== */
+
+        .modal-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(17, 12, 30, .55);
+
+            backdrop-filter:
+                blur(6px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+
+            opacity: 1;
+
+        }
+
+
+        .modal-overlay.hidden {
+
+            display: none;
+
+        }
+
+
+        .credit-modal {
+
+            width: 100%;
+
+            max-width: 390px;
+
+            background: white;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,0,0,.22);
+
+            animation:
+                modalOpen .2s ease;
+
+        }
+
+
+        @keyframes modalOpen {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px)
+                    scale(.97);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        .credit-modal-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            margin-bottom: 15px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                #f3e8ff;
+
+            font-size: 28px;
+
+        }
+
+
+        .credit-modal h2 {
+
+            font-size: 21px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .credit-modal p {
+
+            color: #737373;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .credit-machine-name {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #7c3aed;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .credit-input {
+
+            width: 100%;
+
+            height: 58px;
+
+            border:
+                2px solid #e5e7eb;
+
+            border-radius: 13px;
+
+            outline: none;
+
+            padding:
+                0 16px;
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            text-align: center;
+
+            color: #171717;
+
+            transition: .2s;
+
+        }
+
+
+        .credit-input:focus {
+
+            border-color:
+                #7c3aed;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(124,58,237,.10);
+
+        }
+
+
+        .credit-buttons {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 18px;
+
+        }
+
+
+        .credit-cancel {
+
+            height: 48px;
+
+            border:
+                1px solid #e5e7eb;
+
+            background:
+                white;
+
+            color:
+                #404040;
+
+            border-radius: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .credit-confirm {
+
+            height: 48px;
+
+            border: none;
+
+            background:
+                #7c3aed;
+
+            color: white;
+
+            border-radius: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .credit-confirm:hover {
+
+            background:
+                #6d28d9;
+
+        }
+
+
+        .credit-confirm:disabled {
+
+            opacity: .6;
+
+            cursor: wait;
+
+        }
+
+
+        .credit-result {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            display: none;
+
+        }
+
+
+        .credit-result.success {
+
+            display: block;
+
+            color: #15803d;
+
+            background: #f0fdf4;
+
+            border:
+                1px solid #bbf7d0;
+
+        }
+
+
+        .credit-result.error {
+
+            display: block;
+
+            color: #b91c1c;
+
+            background: #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+        }
+
+
+        /* =====================================================
            RESPONSIVO
         ===================================================== */
 
@@ -621,13 +910,6 @@
 
             }
 
-
-            .machine-image {
-
-                height: 175px;
-
-            }
-
         }
 
 
@@ -654,6 +936,13 @@
                 height: 110px;
 
                 font-size: 62px;
+
+            }
+
+
+            .credit-modal {
+
+                padding: 22px;
 
             }
 
@@ -728,20 +1017,12 @@
 
 
 
-    <!-- =================================================
-         MENSAGEM DE ERRO
-    ================================================== -->
-
     <div
         id="mensagem"
         class="machines-error hidden"
     ></div>
 
 
-
-    <!-- =================================================
-         LOADING
-    ================================================== -->
 
     <div
         id="loading"
@@ -758,20 +1039,12 @@
 
 
 
-    <!-- =================================================
-         GRID
-    ================================================== -->
-
     <div
         id="machinesGrid"
         class="machines-grid"
     ></div>
 
 
-
-    <!-- =================================================
-         VAZIO
-    ================================================== -->
 
     <div
         id="emptyState"
@@ -799,6 +1072,88 @@
 
 
 
+<!-- =====================================================
+     POPUP CRÉDITO REMOTO
+===================================================== -->
+
+<div
+    id="creditModal"
+    class="modal-overlay hidden"
+>
+
+    <div
+        class="credit-modal"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="credit-modal-icon">
+            💳
+        </div>
+
+
+        <h2>
+            Crédito remoto
+        </h2>
+
+
+        <p>
+            Informe o valor que deseja adicionar à máquina.
+        </p>
+
+
+        <div
+            id="creditMachineName"
+            class="credit-machine-name"
+        >
+            Máquina
+        </div>
+
+
+        <input
+            id="creditValue"
+            class="credit-input"
+            type="number"
+            inputmode="decimal"
+            min="0.01"
+            step="0.01"
+            placeholder="0,00"
+            autocomplete="off"
+        >
+
+
+        <div class="credit-buttons">
+
+            <button
+                type="button"
+                id="creditCancel"
+                class="credit-cancel"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                type="button"
+                id="creditConfirm"
+                class="credit-confirm"
+            >
+                Enviar crédito
+            </button>
+
+        </div>
+
+
+        <div
+            id="creditResult"
+            class="credit-result"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
 <script>
 
 
@@ -816,7 +1171,7 @@ const token =
 
 
 /* =====================================================
-   VERIFICAR LOGIN
+   LOGIN
 ===================================================== */
 
 if (!token) {
@@ -858,8 +1213,56 @@ const mensagem =
 
 
 /* =====================================================
-   DADOS DAS MÁQUINAS
+   POPUP
 ===================================================== */
+
+const creditModal =
+    document.getElementById(
+        "creditModal"
+    );
+
+
+const creditValue =
+    document.getElementById(
+        "creditValue"
+    );
+
+
+const creditMachineName =
+    document.getElementById(
+        "creditMachineName"
+    );
+
+
+const creditConfirm =
+    document.getElementById(
+        "creditConfirm"
+    );
+
+
+const creditCancel =
+    document.getElementById(
+        "creditCancel"
+    );
+
+
+const creditResult =
+    document.getElementById(
+        "creditResult"
+    );
+
+
+
+/* =====================================================
+   MÁQUINA SELECIONADA PARA CRÉDITO
+===================================================== */
+
+let maquinaCredito = null;
+
+
+/*
+ * Todas as máquinas carregadas
+ */
 
 let maquinasCarregadas = [];
 
@@ -954,16 +1357,7 @@ function escapeHTML(valor) {
 
 
 /* =====================================================
-   VERIFICAR SE ESTÁ ONLINE
-=====================================================
-
-   REGRA:
-
-   Menos de 60 segundos
-   = ONLINE
-
-   60 segundos ou mais
-   = OFFLINE
+   VERIFICAR ONLINE
 ===================================================== */
 
 function verificarOnline(
@@ -1019,7 +1413,7 @@ function verificarOnline(
 
 
 /* =====================================================
-   TEMPO DESDE A ÚLTIMA REQUISIÇÃO
+   TEMPO DESDE REQUISIÇÃO
 ===================================================== */
 
 function tempoDesdeUltimaRequisicao(
@@ -1065,14 +1459,18 @@ function tempoDesdeUltimaRequisicao(
         );
 
 
-    if (segundos < 0) {
+    if (
+        segundos < 0
+    ) {
 
         segundos = 0;
 
     }
 
 
-    if (segundos < 60) {
+    if (
+        segundos < 60
+    ) {
 
         return (
             segundos +
@@ -1093,7 +1491,9 @@ function tempoDesdeUltimaRequisicao(
         );
 
 
-    if (minutos < 60) {
+    if (
+        minutos < 60
+    ) {
 
         return (
             minutos +
@@ -1114,7 +1514,9 @@ function tempoDesdeUltimaRequisicao(
         );
 
 
-    if (horas < 24) {
+    if (
+        horas < 24
+    ) {
 
         return (
             horas +
@@ -1192,6 +1594,454 @@ function formatarUltimaRequisicao(
 
 
 /* =====================================================
+   ABRIR POPUP
+===================================================== */
+
+function abrirCreditoRemoto(
+    maquina
+) {
+
+    maquinaCredito =
+        maquina;
+
+
+    creditMachineName.textContent =
+        maquina.nome ||
+        maquina.id ||
+        maquina.maquinaId ||
+        "Máquina";
+
+
+    creditValue.value =
+        "";
+
+
+    creditResult.className =
+        "credit-result";
+
+
+    creditResult.textContent =
+        "";
+
+
+    creditModal.classList.remove(
+        "hidden"
+    );
+
+
+    setTimeout(
+        function() {
+
+            creditValue.focus();
+
+        },
+        100
+    );
+
+}
+
+
+
+/* =====================================================
+   FECHAR POPUP
+===================================================== */
+
+function fecharCreditoRemoto() {
+
+    creditModal.classList.add(
+        "hidden"
+    );
+
+
+    maquinaCredito =
+        null;
+
+
+    creditValue.value =
+        "";
+
+
+    creditResult.className =
+        "credit-result";
+
+
+    creditResult.textContent =
+        "";
+
+}
+
+
+
+/* =====================================================
+   BOTÃO CANCELAR
+===================================================== */
+
+creditCancel.addEventListener(
+    "click",
+    function() {
+
+        fecharCreditoRemoto();
+
+    }
+);
+
+
+
+/* =====================================================
+   CLICAR FORA DO POPUP
+===================================================== */
+
+creditModal.addEventListener(
+    "click",
+    function() {
+
+        fecharCreditoRemoto();
+
+    }
+);
+
+
+
+/* =====================================================
+   ESC FECHA POPUP
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape" &&
+            !creditModal.classList.contains(
+                "hidden"
+            )
+        ) {
+
+            fecharCreditoRemoto();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   ENVIAR CRÉDITO REMOTO
+===================================================== */
+
+async function enviarCreditoRemoto() {
+
+    if (!maquinaCredito) {
+
+        return;
+
+    }
+
+
+    let valor =
+        String(
+            creditValue.value
+        )
+        .trim()
+        .replace(
+            ",",
+            "."
+        );
+
+
+    const numero =
+        Number(valor);
+
+
+    /*
+     * Validar valor
+     */
+
+    if (
+        !valor ||
+        isNaN(numero) ||
+        numero <= 0
+    ) {
+
+        creditResult.className =
+            "credit-result error";
+
+
+        creditResult.textContent =
+            "Informe um valor válido.";
+
+
+        creditValue.focus();
+
+
+        return;
+
+    }
+
+
+
+    /*
+     * ID da máquina
+     */
+
+    const maquinaId =
+        maquinaCredito.id ||
+        maquinaCredito.maquinaId;
+
+
+
+    if (!maquinaId) {
+
+        creditResult.className =
+            "credit-result error";
+
+
+        creditResult.textContent =
+            "Não foi possível identificar o ID da máquina.";
+
+
+        return;
+
+    }
+
+
+
+    /*
+     * Desabilitar botão
+     */
+
+    creditConfirm.disabled =
+        true;
+
+
+    creditConfirm.textContent =
+        "Enviando...";
+
+
+    creditResult.className =
+        "credit-result";
+
+
+    creditResult.textContent =
+        "";
+
+
+
+    try {
+
+        const response =
+            await fetch(
+                API +
+                "/credito-remoto-cliente",
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "x-access-token":
+                            token,
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            id:
+                                String(
+                                    maquinaId
+                                ),
+
+                            valor:
+                                String(
+                                    valor
+                                )
+
+                        })
+
+                }
+            );
+
+
+
+        /*
+         * Tentar ler resposta
+         */
+
+        let dados = null;
+
+
+        try {
+
+            dados =
+                await response.json();
+
+        } catch (erro) {
+
+            dados = null;
+
+        }
+
+
+
+        console.log(
+            "Resposta crédito remoto:",
+            response.status,
+            dados
+        );
+
+
+
+        /*
+         * Erro HTTP
+         */
+
+        if (
+            !response.ok
+        ) {
+
+            let mensagemErro =
+                "Não foi possível enviar o crédito.";
+
+
+            if (
+                dados &&
+                (
+                    dados.mensagem ||
+                    dados.message ||
+                    dados.erro ||
+                    dados.error
+                )
+            ) {
+
+                mensagemErro =
+                    dados.mensagem ||
+                    dados.message ||
+                    dados.erro ||
+                    dados.error;
+
+            }
+
+
+            throw new Error(
+                mensagemErro
+            );
+
+        }
+
+
+
+        /*
+         * SUCESSO
+         */
+
+        creditResult.className =
+            "credit-result success";
+
+
+        creditResult.textContent =
+            "Crédito enviado com sucesso!";
+
+
+        creditValue.value =
+            "";
+
+
+
+        /*
+         * Fecha automaticamente depois
+         */
+
+        setTimeout(
+            function() {
+
+                fecharCreditoRemoto();
+
+            },
+            1500
+        );
+
+
+
+    } catch (erro) {
+
+        console.error(
+            "Erro crédito remoto:",
+            erro
+        );
+
+
+        creditResult.className =
+            "credit-result error";
+
+
+        creditResult.textContent =
+            erro.message ||
+            "Erro ao enviar crédito.";
+
+
+    } finally {
+
+        creditConfirm.disabled =
+            false;
+
+
+        creditConfirm.textContent =
+            "Enviar crédito";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   BOTÃO ENVIAR
+===================================================== */
+
+creditConfirm.addEventListener(
+    "click",
+    function() {
+
+        enviarCreditoRemoto();
+
+    }
+);
+
+
+
+/* =====================================================
+   ENTER NO INPUT
+===================================================== */
+
+creditValue.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            event.preventDefault();
+
+            enviarCreditoRemoto();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
    CRIAR CARD
 ===================================================== */
 
@@ -1209,26 +2059,22 @@ function criarMaquinaCard(
         "machine-card";
 
 
-    card.dataset.maquinaId =
+    const maquinaId =
         maquina.id ||
         maquina.maquinaId ||
         "";
 
 
+    card.dataset.maquinaId =
+        maquinaId;
 
-    /*
-     * Status inicial
-     */
+
 
     const online =
         verificarOnline(
             maquina
         );
 
-
-    /*
-     * Última requisição
-     */
 
     const dataUltima =
         formatarUltimaRequisicao(
@@ -1257,10 +2103,12 @@ function criarMaquinaCard(
         <div class="machine-content">
 
             <h3>
+
                 ${escapeHTML(
                     maquina.nome ||
                     "Máquina sem nome"
                 )}
+
             </h3>
 
 
@@ -1305,7 +2153,6 @@ function criarMaquinaCard(
                     →
                 </span>
 
-
             </div>
 
 
@@ -1314,9 +2161,11 @@ function criarMaquinaCard(
                 Última requisição:
 
                 <strong>
+
                     ${escapeHTML(
                         dataUltima
                     )}
+
                 </strong>
 
             </div>
@@ -1333,6 +2182,17 @@ function criarMaquinaCard(
 
             </div>
 
+
+            <button
+                type="button"
+                class="remote-credit-button"
+                data-credit-button
+            >
+
+                💳 Crédito remoto
+
+            </button>
+
         </div>
 
     `;
@@ -1340,7 +2200,38 @@ function criarMaquinaCard(
 
 
     /*
-     * Clique no card
+     * Botão de crédito
+     */
+
+    const creditButton =
+        card.querySelector(
+            "[data-credit-button]"
+        );
+
+
+    creditButton.addEventListener(
+        "click",
+        function(event) {
+
+            /*
+             * Não abrir a máquina
+             * quando clicar no botão.
+             */
+
+            event.stopPropagation();
+
+
+            abrirCreditoRemoto(
+                maquina
+            );
+
+        }
+    );
+
+
+
+    /*
+     * Clicar no restante do card
      */
 
     card.addEventListener(
@@ -1369,7 +2260,7 @@ function criarMaquinaCard(
 
 
 /* =====================================================
-   ATUALIZAR STATUS DOS CARDS
+   ATUALIZAR STATUS
 ===================================================== */
 
 function atualizarStatusCards() {
@@ -1395,7 +2286,8 @@ function atualizarStatusCards() {
                             item.id ||
                             item.maquinaId ||
                             ""
-                        ) === String(id);
+                        ) ===
+                        String(id);
 
                     }
                 );
@@ -1524,12 +2416,11 @@ async function carregarMaquinas() {
 
 
         /*
-         * TOKEN INVÁLIDO
+         * TOKEN EXPIRADO
          */
 
         if (
-            response.status ===
-            401
+            response.status === 401
         ) {
 
             localStorage.removeItem(
@@ -1547,6 +2438,7 @@ async function carregarMaquinas() {
 
             window.location.href =
                 "index.html";
+
 
             return;
 
@@ -1572,15 +2464,11 @@ async function carregarMaquinas() {
 
 
         console.log(
-            "Máquinas recebidas:",
+            "Máquinas:",
             maquinas
         );
 
 
-
-        /*
-         * Verificar resposta
-         */
 
         if (
             !Array.isArray(
@@ -1589,7 +2477,8 @@ async function carregarMaquinas() {
             maquinas.length === 0
         ) {
 
-            maquinasCarregadas = [];
+            maquinasCarregadas =
+                [];
 
 
             emptyState.classList.remove(
@@ -1603,30 +2492,18 @@ async function carregarMaquinas() {
 
 
 
-        /*
-         * Guardar máquinas
-         */
-
         maquinasCarregadas =
             maquinas;
 
 
 
-        /*
-         * Criar cards
-         */
-
         maquinas.forEach(
             function(maquina) {
 
-                const card =
+                grid.appendChild(
                     criarMaquinaCard(
                         maquina
-                    );
-
-
-                grid.appendChild(
-                    card
+                    )
                 );
 
             }
@@ -1636,7 +2513,7 @@ async function carregarMaquinas() {
     } catch (erro) {
 
         console.error(
-            "Erro ao carregar máquinas:",
+            "Erro:",
             erro
         );
 
@@ -1702,14 +2579,7 @@ carregarMaquinas();
 
 
 /* =====================================================
-   ATUALIZAR ONLINE/OFFLINE
-
-   A cada 1 segundo.
-
-   Não faz novo GET.
-
-   Apenas recalcula o tempo usando
-   ultimaRequisicao que já veio da API.
+   ATUALIZAR STATUS A CADA 1 SEGUNDO
 ===================================================== */
 
 setInterval(
@@ -1724,10 +2594,7 @@ setInterval(
 
 
 /* =====================================================
-   ATUALIZAR DADOS DA API A CADA 30 SEGUNDOS
-
-   Isso é importante porque uma máquina pode fazer
-   uma nova requisição depois que a página já abriu.
+   ATUALIZAR MÁQUINAS DA API A CADA 30 SEGUNDOS
 ===================================================== */
 
 setInterval(
