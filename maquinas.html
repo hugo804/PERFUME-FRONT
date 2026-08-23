@@ -17,11 +17,659 @@
         href="css/style.css"
     >
 
+    <style>
+
+        /* =====================================================
+           FUNDO DA PÁGINA
+        ===================================================== */
+
+        body {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8f5ff 0%,
+                    #f5f7fb 45%,
+                    #ffffff 100%
+                );
+
+        }
+
+
+        /* =====================================================
+           CABEÇALHO
+        ===================================================== */
+
+        .machines-page-header {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .machines-page-header h1 {
+
+            font-size: 32px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .machines-page-header p {
+
+            color: #737373;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .machines-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 24px;
+
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .machine-card {
+
+            position: relative;
+
+            background:
+                rgba(255, 255, 255, .95);
+
+            border:
+                1px solid #e8e5ef;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 30px
+                rgba(31, 20, 60, .06);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+
+        }
+
+
+        .machine-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                #c4b5fd;
+
+            box-shadow:
+                0 18px 45px
+                rgba(91, 33, 182, .13);
+
+        }
+
+
+        /* =====================================================
+           ÁREA SUPERIOR
+        ===================================================== */
+
+        .machine-image {
+
+            height: 190px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% 30%,
+                    #ffffff 0%,
+                    #f5edff 45%,
+                    #ede9fe 100%
+                );
+
+        }
+
+
+        .machine-image::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(124, 58, 237, .08);
+
+            filter: blur(3px);
+
+        }
+
+
+        .machine-placeholder {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100px;
+
+            height: 125px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 72px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.9),
+                    rgba(245,235,255,.8)
+                );
+
+            box-shadow:
+                0 15px 35px
+                rgba(91, 33, 182, .15);
+
+        }
+
+
+        /* =====================================================
+           CONTEÚDO
+        ===================================================== */
+
+        .machine-content {
+
+            padding: 22px;
+
+        }
+
+
+        .machine-content h3 {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            color: #171717;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .machine-description {
+
+            color: #737373;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            min-height: 20px;
+
+        }
+
+
+        /* =====================================================
+           RODAPÉ DO CARD
+        ===================================================== */
+
+        .machine-footer {
+
+            margin-top: 20px;
+
+            padding-top: 16px;
+
+            border-top:
+                1px solid #eeeeee;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .machine-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                7px 12px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: .3px;
+
+        }
+
+
+        .machine-status.online {
+
+            color: #15803d;
+
+            background:
+                #f0fdf4;
+
+            border:
+                1px solid #bbf7d0;
+
+        }
+
+
+        .machine-status.offline {
+
+            color: #b91c1c;
+
+            background:
+                #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+        }
+
+
+        .status-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background:
+                currentColor;
+
+        }
+
+
+        .machine-status.online .status-dot {
+
+            box-shadow:
+                0 0 0 4px
+                rgba(22, 163, 74, .10);
+
+        }
+
+
+        /* =====================================================
+           SETA
+        ===================================================== */
+
+        .machine-arrow {
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                #f5f3ff;
+
+            color:
+                #7c3aed;
+
+            font-size: 19px;
+
+            transition:
+                .2s;
+
+        }
+
+
+        .machine-card:hover
+        .machine-arrow {
+
+            background:
+                #7c3aed;
+
+            color:
+                white;
+
+            transform:
+                translateX(3px);
+
+        }
+
+
+        /* =====================================================
+           ÚLTIMA REQUISIÇÃO
+        ===================================================== */
+
+        .machine-last-request {
+
+            margin-top: 13px;
+
+            color: #8a8a8a;
+
+            font-size: 11px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .machine-last-request strong {
+
+            color: #525252;
+
+        }
+
+
+        /* =====================================================
+           TEMPO
+        ===================================================== */
+
+        .machine-time {
+
+            margin-top: 4px;
+
+            color: #a3a3a3;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .machines-loading {
+
+            min-height: 280px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            color: #737373;
+
+            font-size: 14px;
+
+        }
+
+
+        .loading-spinner {
+
+            width: 38px;
+
+            height: 38px;
+
+            border:
+                4px solid #ede9fe;
+
+            border-top-color:
+                #7c3aed;
+
+            border-radius: 50%;
+
+            animation:
+                machinesSpin .8s linear infinite;
+
+        }
+
+
+        @keyframes machinesSpin {
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           VAZIO
+        ===================================================== */
+
+        .machines-empty {
+
+            background:
+                rgba(255,255,255,.95);
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 22px;
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0,0,0,.04);
+
+        }
+
+
+        .machines-empty-icon {
+
+            width: 80px;
+
+            height: 80px;
+
+            margin:
+                0 auto 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 22px;
+
+            background:
+                #f3e8ff;
+
+            font-size: 40px;
+
+        }
+
+
+        .machines-empty h2 {
+
+            font-size: 21px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .machines-empty p {
+
+            color: #737373;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           ERRO
+        ===================================================== */
+
+        .machines-error {
+
+            margin-bottom: 25px;
+
+            padding: 15px 18px;
+
+            border-radius: 13px;
+
+            background:
+                #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+            color:
+                #b91c1c;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVO
+        ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .machines-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .machines-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 17px;
+
+            }
+
+
+            .machines-page-header h1 {
+
+                font-size: 27px;
+
+            }
+
+
+            .machine-image {
+
+                height: 175px;
+
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .machine-content {
+
+                padding: 18px;
+
+            }
+
+
+            .machine-image {
+
+                height: 160px;
+
+            }
+
+
+            .machine-placeholder {
+
+                width: 85px;
+
+                height: 110px;
+
+                font-size: 62px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
 
 
 <body>
 
+
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
 
 <header class="topbar">
 
@@ -30,6 +678,7 @@
         <div class="small-logo">
             💎
         </div>
+
 
         <div class="topbar-info">
 
@@ -58,39 +707,48 @@
 
 
 
+<!-- =====================================================
+     CONTEÚDO
+===================================================== -->
+
 <main class="main-container">
 
 
-    <div class="page-header">
+    <div class="machines-page-header">
 
-        <div>
+        <h1>
+            Minhas máquinas
+        </h1>
 
-            <h1>
-                Minhas máquinas
-            </h1>
-
-            <p>
-                Selecione uma máquina para acessar o painel.
-            </p>
-
-        </div>
+        <p>
+            Selecione uma máquina para acessar o painel.
+        </p>
 
     </div>
 
 
 
+    <!-- =================================================
+         MENSAGEM DE ERRO
+    ================================================== -->
+
     <div
         id="mensagem"
-        class="message error hidden"
+        class="machines-error hidden"
     ></div>
 
 
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
     <div
         id="loading"
-        class="loading-container"
+        class="machines-loading"
     >
 
-        <div class="loading-spinner-dark"></div>
+        <div class="loading-spinner"></div>
 
         <span>
             Carregando máquinas...
@@ -99,24 +757,36 @@
     </div>
 
 
+
+    <!-- =================================================
+         GRID
+    ================================================== -->
+
     <div
         id="machinesGrid"
         class="machines-grid"
     ></div>
 
 
+
+    <!-- =================================================
+         VAZIO
+    ================================================== -->
+
     <div
         id="emptyState"
-        class="empty-state hidden"
+        class="machines-empty hidden"
     >
 
-        <div class="empty-state-icon">
+        <div class="machines-empty-icon">
             🧴
         </div>
+
 
         <h2>
             Nenhuma máquina encontrada
         </h2>
+
 
         <p>
             Não existem máquinas vinculadas a esta conta.
@@ -132,6 +802,10 @@
 <script>
 
 
+/* =====================================================
+   CONFIGURAÇÃO
+===================================================== */
+
 const API =
     "https://perfume-52a9962704e2.herokuapp.com";
 
@@ -140,10 +814,10 @@ const token =
     localStorage.getItem("token");
 
 
-/*
- * SE NÃO TIVER TOKEN,
- * VOLTA PARA O LOGIN
- */
+
+/* =====================================================
+   VERIFICAR LOGIN
+===================================================== */
 
 if (!token) {
 
@@ -153,9 +827,10 @@ if (!token) {
 }
 
 
-/*
- * ELEMENTOS
- */
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
 
 const grid =
     document.getElementById(
@@ -181,9 +856,18 @@ const mensagem =
     );
 
 
-/*
- * USUÁRIO
- */
+
+/* =====================================================
+   DADOS DAS MÁQUINAS
+===================================================== */
+
+let maquinasCarregadas = [];
+
+
+
+/* =====================================================
+   USUÁRIO
+===================================================== */
 
 try {
 
@@ -195,27 +879,36 @@ try {
         );
 
 
-    if (usuario && usuario.name) {
+    if (
+        usuario &&
+        (
+            usuario.name ||
+            usuario.nome
+        )
+    ) {
 
         document.getElementById(
             "usuarioNome"
         ).textContent =
-            usuario.name;
+            usuario.name ||
+            usuario.nome;
 
     }
 
 } catch (erro) {
 
     console.error(
+        "Erro ao ler usuário:",
         erro
     );
 
 }
 
 
-/*
- * ESCAPA HTML
- */
+
+/* =====================================================
+   ESCAPAR HTML
+===================================================== */
 
 function escapeHTML(valor) {
 
@@ -230,18 +923,277 @@ function escapeHTML(valor) {
 
 
     return String(valor)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
 
 }
 
 
-/*
- * CRIA CARD DA MÁQUINA
- */
+
+/* =====================================================
+   VERIFICAR SE ESTÁ ONLINE
+=====================================================
+
+   REGRA:
+
+   Menos de 60 segundos
+   = ONLINE
+
+   60 segundos ou mais
+   = OFFLINE
+===================================================== */
+
+function verificarOnline(
+    maquina
+) {
+
+    if (
+        !maquina.ultimaRequisicao
+    ) {
+
+        return false;
+
+    }
+
+
+    const ultima =
+        new Date(
+            maquina.ultimaRequisicao
+        );
+
+
+    if (
+        isNaN(
+            ultima.getTime()
+        )
+    ) {
+
+        return false;
+
+    }
+
+
+    const agora =
+        new Date();
+
+
+    const diferenca =
+        agora.getTime() -
+        ultima.getTime();
+
+
+    const segundos =
+        diferenca / 1000;
+
+
+    return (
+        segundos >= 0 &&
+        segundos < 60
+    );
+
+}
+
+
+
+/* =====================================================
+   TEMPO DESDE A ÚLTIMA REQUISIÇÃO
+===================================================== */
+
+function tempoDesdeUltimaRequisicao(
+    maquina
+) {
+
+    if (
+        !maquina.ultimaRequisicao
+    ) {
+
+        return "Nunca";
+
+    }
+
+
+    const ultima =
+        new Date(
+            maquina.ultimaRequisicao
+        );
+
+
+    if (
+        isNaN(
+            ultima.getTime()
+        )
+    ) {
+
+        return "Data inválida";
+
+    }
+
+
+    const agora =
+        new Date();
+
+
+    let segundos =
+        Math.floor(
+            (
+                agora.getTime() -
+                ultima.getTime()
+            ) / 1000
+        );
+
+
+    if (segundos < 0) {
+
+        segundos = 0;
+
+    }
+
+
+    if (segundos < 60) {
+
+        return (
+            segundos +
+            (
+                segundos === 1
+                    ? " segundo"
+                    : " segundos"
+            ) +
+            " atrás"
+        );
+
+    }
+
+
+    const minutos =
+        Math.floor(
+            segundos / 60
+        );
+
+
+    if (minutos < 60) {
+
+        return (
+            minutos +
+            (
+                minutos === 1
+                    ? " minuto"
+                    : " minutos"
+            ) +
+            " atrás"
+        );
+
+    }
+
+
+    const horas =
+        Math.floor(
+            minutos / 60
+        );
+
+
+    if (horas < 24) {
+
+        return (
+            horas +
+            (
+                horas === 1
+                    ? " hora"
+                    : " horas"
+            ) +
+            " atrás"
+        );
+
+    }
+
+
+    const dias =
+        Math.floor(
+            horas / 24
+        );
+
+
+    return (
+        dias +
+        (
+            dias === 1
+                ? " dia"
+                : " dias"
+        ) +
+        " atrás"
+    );
+
+}
+
+
+
+/* =====================================================
+   FORMATAR DATA
+===================================================== */
+
+function formatarUltimaRequisicao(
+    maquina
+) {
+
+    if (
+        !maquina.ultimaRequisicao
+    ) {
+
+        return "Nunca";
+
+    }
+
+
+    const data =
+        new Date(
+            maquina.ultimaRequisicao
+        );
+
+
+    if (
+        isNaN(
+            data.getTime()
+        )
+    ) {
+
+        return "Data inválida";
+
+    }
+
+
+    return data.toLocaleString(
+        "pt-BR"
+    );
+
+}
+
+
+
+/* =====================================================
+   CRIAR CARD
+===================================================== */
 
 function criarMaquinaCard(
     maquina
@@ -257,11 +1209,38 @@ function criarMaquinaCard(
         "machine-card";
 
 
+    card.dataset.maquinaId =
+        maquina.id ||
+        maquina.maquinaId ||
+        "";
+
+
+
+    /*
+     * Status inicial
+     */
+
     const online =
-        String(
-            maquina.status || ""
-        ).toUpperCase() ===
-        "ONLINE";
+        verificarOnline(
+            maquina
+        );
+
+
+    /*
+     * Última requisição
+     */
+
+    const dataUltima =
+        formatarUltimaRequisicao(
+            maquina
+        );
+
+
+    const tempo =
+        tempoDesdeUltimaRequisicao(
+            maquina
+        );
+
 
 
     card.innerHTML = `
@@ -285,15 +1264,18 @@ function criarMaquinaCard(
             </h3>
 
 
-            <p>
+            <p class="machine-description">
+
                 ${escapeHTML(
                     maquina.descricao ||
                     "Máquina de perfume"
                 )}
+
             </p>
 
 
             <div class="machine-footer">
+
 
                 <span
                     class="machine-status ${
@@ -301,22 +1283,53 @@ function criarMaquinaCard(
                             ? "online"
                             : "offline"
                     }"
+                    data-status
                 >
 
                     <span class="status-dot"></span>
 
-                    ${
-                        online
-                            ? "ONLINE"
-                            : "OFFLINE"
-                    }
+                    <span class="status-text">
+
+                        ${
+                            online
+                                ? "ONLINE"
+                                : "OFFLINE"
+                        }
+
+                    </span>
 
                 </span>
 
 
-                <span>
+                <span class="machine-arrow">
                     →
                 </span>
+
+
+            </div>
+
+
+            <div class="machine-last-request">
+
+                Última requisição:
+
+                <strong>
+                    ${escapeHTML(
+                        dataUltima
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div
+                class="machine-time"
+                data-time
+            >
+
+                ${escapeHTML(
+                    tempo
+                )}
 
             </div>
 
@@ -325,8 +1338,9 @@ function criarMaquinaCard(
     `;
 
 
+
     /*
-     * QUANDO CLICAR NA MÁQUINA
+     * Clique no card
      */
 
     card.addEventListener(
@@ -353,9 +1367,116 @@ function criarMaquinaCard(
 }
 
 
-/*
- * CARREGAR MÁQUINAS
- */
+
+/* =====================================================
+   ATUALIZAR STATUS DOS CARDS
+===================================================== */
+
+function atualizarStatusCards() {
+
+    const cards =
+        document.querySelectorAll(
+            ".machine-card"
+        );
+
+
+    cards.forEach(
+        function(card) {
+
+            const id =
+                card.dataset.maquinaId;
+
+
+            const maquina =
+                maquinasCarregadas.find(
+                    function(item) {
+
+                        return String(
+                            item.id ||
+                            item.maquinaId ||
+                            ""
+                        ) === String(id);
+
+                    }
+                );
+
+
+            if (!maquina) {
+
+                return;
+
+            }
+
+
+            const online =
+                verificarOnline(
+                    maquina
+                );
+
+
+            const status =
+                card.querySelector(
+                    "[data-status]"
+                );
+
+
+            const statusText =
+                card.querySelector(
+                    ".status-text"
+                );
+
+
+            const time =
+                card.querySelector(
+                    "[data-time]"
+                );
+
+
+            if (status) {
+
+                status.classList.toggle(
+                    "online",
+                    online
+                );
+
+
+                status.classList.toggle(
+                    "offline",
+                    !online
+                );
+
+            }
+
+
+            if (statusText) {
+
+                statusText.textContent =
+                    online
+                        ? "ONLINE"
+                        : "OFFLINE";
+
+            }
+
+
+            if (time) {
+
+                time.textContent =
+                    tempoDesdeUltimaRequisicao(
+                        maquina
+                    );
+
+            }
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   CARREGAR MÁQUINAS
+===================================================== */
 
 async function carregarMaquinas() {
 
@@ -368,6 +1489,11 @@ async function carregarMaquinas() {
 
 
     emptyState.classList.add(
+        "hidden"
+    );
+
+
+    mensagem.classList.add(
         "hidden"
     );
 
@@ -396,28 +1522,41 @@ async function carregarMaquinas() {
             );
 
 
-        if (!response.ok) {
 
-            if (
-                response.status ===
-                401
-            ) {
+        /*
+         * TOKEN INVÁLIDO
+         */
 
-                localStorage.removeItem(
-                    "token"
-                );
+        if (
+            response.status ===
+            401
+        ) {
 
-                localStorage.removeItem(
-                    "usuario"
-                );
+            localStorage.removeItem(
+                "token"
+            );
 
-                window.location.href =
-                    "index.html";
+            localStorage.removeItem(
+                "usuario"
+            );
 
-                return;
+            localStorage.removeItem(
+                "maquinaSelecionada"
+            );
 
-            }
 
+            window.location.href =
+                "index.html";
+
+            return;
+
+        }
+
+
+
+        if (
+            !response.ok
+        ) {
 
             throw new Error(
                 "Erro HTTP " +
@@ -427,15 +1566,21 @@ async function carregarMaquinas() {
         }
 
 
+
         const maquinas =
             await response.json();
 
 
         console.log(
-            "Máquinas:",
+            "Máquinas recebidas:",
             maquinas
         );
 
+
+
+        /*
+         * Verificar resposta
+         */
 
         if (
             !Array.isArray(
@@ -444,22 +1589,44 @@ async function carregarMaquinas() {
             maquinas.length === 0
         ) {
 
+            maquinasCarregadas = [];
+
+
             emptyState.classList.remove(
                 "hidden"
             );
+
 
             return;
 
         }
 
 
+
+        /*
+         * Guardar máquinas
+         */
+
+        maquinasCarregadas =
+            maquinas;
+
+
+
+        /*
+         * Criar cards
+         */
+
         maquinas.forEach(
             function(maquina) {
 
-                grid.appendChild(
+                const card =
                     criarMaquinaCard(
                         maquina
-                    )
+                    );
+
+
+                grid.appendChild(
+                    card
                 );
 
             }
@@ -469,6 +1636,7 @@ async function carregarMaquinas() {
     } catch (erro) {
 
         console.error(
+            "Erro ao carregar máquinas:",
             erro
         );
 
@@ -493,9 +1661,10 @@ async function carregarMaquinas() {
 }
 
 
-/*
- * LOGOUT
- */
+
+/* =====================================================
+   LOGOUT
+===================================================== */
 
 document.getElementById(
     "logoutButton"
@@ -523,11 +1692,53 @@ document.getElementById(
 );
 
 
-/*
- * INICIAR
- */
+
+/* =====================================================
+   INICIAR
+===================================================== */
 
 carregarMaquinas();
+
+
+
+/* =====================================================
+   ATUALIZAR ONLINE/OFFLINE
+
+   A cada 1 segundo.
+
+   Não faz novo GET.
+
+   Apenas recalcula o tempo usando
+   ultimaRequisicao que já veio da API.
+===================================================== */
+
+setInterval(
+    function() {
+
+        atualizarStatusCards();
+
+    },
+    1000
+);
+
+
+
+/* =====================================================
+   ATUALIZAR DADOS DA API A CADA 30 SEGUNDOS
+
+   Isso é importante porque uma máquina pode fazer
+   uma nova requisição depois que a página já abriu.
+===================================================== */
+
+setInterval(
+    function() {
+
+        carregarMaquinas();
+
+    },
+    30000
+);
+
 
 </script>
 
