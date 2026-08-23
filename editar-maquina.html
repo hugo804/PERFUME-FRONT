@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Editar Máquina - Painel Perfume</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <button
+            type="button"
+            id="voltarButton"
+            class="back-button"
+        >
+            ←
+        </button>
+
+        <div class="small-logo">
+            💎
+        </div>
+
+        <div class="topbar-info">
+
+            <strong>
+                Painel Perfume
+            </strong>
+
+            <span id="nomeMaquinaTop">
+                Editar máquina
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+    >
+        Sair
+    </button>
+
+</header>
+
+
+<main class="main-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Editar máquina
+            </h1>
+
+            <p>
+                Altere os dados e o estoque da máquina.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ERRO -->
+
+    <div
+        id="errorMessage"
+        class="message error hidden"
+    ></div>
+
+
+    <!-- SUCESSO -->
+
+    <div
+        id="successMessage"
+        class="message success hidden"
+    ></div>
+
+
+    <section class="edit-card">
+
+
+        <!-- =========================
+             DADOS DA MÁQUINA
+        ========================== -->
+
+        <div class="edit-section">
+
+            <div class="edit-section-title">
+
+                <div class="edit-section-icon">
+                    ⚙️
+                </div>
+
+                <div>
+
+                    <h2>
+                        Dados da máquina
+                    </h2>
+
+                    <p>
+                        Informações básicas
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- NOME -->
+
+                <div class="form-field">
+
+                    <label for="nome">
+                        Nome
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Digite o nome da máquina"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- DESCRIÇÃO -->
+
+                <div class="form-field">
+
+                    <label for="descricao">
+                        Descrição
+                    </label>
+
+                    <input
+                        type="text"
+                        id="descricao"
+                        placeholder="Digite a descrição"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- STORE ID -->
+
+                <div class="form-field">
+
+                    <label for="storeId">
+                        Store_id
+                    </label>
+
+                    <input
+                        type="text"
+                        id="storeId"
+                        placeholder="Digite o Store ID"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- MAQUININHA SERIAL -->
+
+                <div class="form-field">
+
+                    <label for="maquininhaSerial">
+                        Maquininha_serial
+                    </label>
+
+                    <input
+                        type="text"
+                        id="maquininhaSerial"
+                        placeholder="Digite o serial"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- VALOR DO PULSO -->
+
+                <div class="form-field">
+
+                    <label for="valorPulso">
+                        Valor do Pulso R$
+                    </label>
+
+                    <div class="money-input">
+
+                        <span>
+                            R$
+                        </span>
+
+                        <input
+                            type="number"
+                            id="valorPulso"
+                            placeholder="0,00"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             ESTOQUE
+        ========================== -->
+
+        <div class="edit-section">
+
+            <div class="edit-section-title">
+
+                <div class="edit-section-icon">
+                    📦
+                </div>
+
+                <div>
+
+                    <h2>
+                        BORRIFADAS
+                    </h2>
+
+                    <p>
+                        Configure a quantidade de cada perfume.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stock-grid">
+
+
+                <!-- ESTOQUE -->
+
+                <div class="stock-field">
+
+                    <label for="estoque">
+                        perfume 1 
+                    </label>
+
+                    <input
+                        type="number"
+                        id="estoque"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+                <!-- ESTOQUE 2 -->
+
+                <div class="stock-field">
+
+                    <label for="estoque2">
+                        perfume 2
+                    </label>
+
+                    <input
+                        type="number"
+                        id="estoque2"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+                <!-- ESTOQUE 3 -->
+
+                <div class="stock-field">
+
+                    <label for="estoque3">
+                        perfume 3
+                    </label>
+
+                    <input
+                        type="number"
+                        id="estoque3"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+                <!-- ESTOQUE 4 -->
+
+                <div class="stock-field">
+
+                    <label for="estoque4">
+                        perfume 4
+                    </label>
+
+                    <input
+                        type="number"
+                        id="estoque4"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+                <!-- ESTOQUE 5 -->
+
+                <div class="stock-field">
+
+                    <label for="estoque5">
+                        perfume 5
+                    </label>
+
+                    <input
+                        type="number"
+                        id="estoque5"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             BOTÕES
+        ========================== -->
+
+        <div class="edit-footer">
+
+            <button
+                type="button"
+                id="cancelarButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                type="button"
+                id="salvarButton"
+                class="save-button"
+            >
+
+                <span id="salvarTexto">
+                    💾 Salvar alterações
+                </span>
+
+                <span
+                    id="salvarLoading"
+                    class="loading-spinner hidden"
+                ></span>
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<script src="js/editar-maquina.js"></script>
+
+</body>
+
+</html>

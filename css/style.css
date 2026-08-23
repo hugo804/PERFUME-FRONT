@@ -1,0 +1,2260 @@
+/* =========================================================
+   PAINEL PERFUME
+   STYLE.CSS GLOBAL
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background:
+        #f5f7fb;
+
+    color:
+        #171717;
+
+    min-height:
+        100vh;
+
+    -webkit-font-smoothing:
+        antialiased;
+
+}
+
+
+button,
+input,
+select,
+textarea {
+
+    font-family:
+        inherit;
+
+}
+
+
+button {
+
+    cursor:
+        pointer;
+
+}
+
+
+img {
+
+    max-width:
+        100%;
+
+}
+
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+:root {
+
+    --primary:
+        #7c3aed;
+
+    --primary-dark:
+        #5b21b6;
+
+    --primary-light:
+        #f3e8ff;
+
+    --primary-soft:
+        #faf5ff;
+
+    --background:
+        #f5f7fb;
+
+    --white:
+        #ffffff;
+
+    --text:
+        #171717;
+
+    --text-secondary:
+        #404040;
+
+    --muted:
+        #737373;
+
+    --border:
+        #e5e7eb;
+
+    --border-dark:
+        #d4d4d4;
+
+    --green:
+        #16a34a;
+
+    --green-light:
+        #f0fdf4;
+
+    --green-border:
+        #bbf7d0;
+
+    --red:
+        #dc2626;
+
+    --red-light:
+        #fef2f2;
+
+    --red-border:
+        #fecaca;
+
+    --orange:
+        #ea580c;
+
+    --orange-light:
+        #fff7ed;
+
+    --blue:
+        #2563eb;
+
+    --blue-light:
+        #eff6ff;
+
+    --shadow:
+        0 8px 30px rgba(0, 0, 0, .05);
+
+    --shadow-small:
+        0 3px 12px rgba(0, 0, 0, .05);
+
+}
+
+
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
+
+.hidden {
+
+    display:
+        none !important;
+
+}
+
+
+.text-center {
+
+    text-align:
+        center;
+
+}
+
+
+.full-width {
+
+    width:
+        100%;
+
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+
+    width:
+        100%;
+
+    height:
+        76px;
+
+    background:
+        var(--white);
+
+    border-bottom:
+        1px solid var(--border);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    padding:
+        0 35px;
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        100;
+
+}
+
+
+.topbar-left {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+}
+
+
+.topbar-info {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+}
+
+
+.topbar-info strong {
+
+    font-size:
+        15px;
+
+    font-weight:
+        700;
+
+}
+
+
+.topbar-info span {
+
+    font-size:
+        12px;
+
+    color:
+        var(--muted);
+
+    margin-top:
+        3px;
+
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.small-logo {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border-radius:
+        12px;
+
+    background:
+        var(--primary-light);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        20px;
+
+}
+
+
+/* =========================================================
+   BOTÃO VOLTAR
+========================================================= */
+
+.back-button {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
+
+    background:
+        var(--white);
+
+    color:
+        var(--text);
+
+    font-size:
+        22px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    transition:
+        .2s;
+
+}
+
+
+.back-button:hover {
+
+    background:
+        var(--primary-soft);
+
+    border-color:
+        #c4b5fd;
+
+    color:
+        var(--primary);
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.logout-button {
+
+    height:
+        42px;
+
+    padding:
+        0 17px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        10px;
+
+    background:
+        var(--white);
+
+    color:
+        var(--text);
+
+    font-size:
+        13px;
+
+    font-weight:
+        600;
+
+    transition:
+        .2s;
+
+}
+
+
+.logout-button:hover {
+
+    background:
+        var(--red-light);
+
+    color:
+        var(--red);
+
+    border-color:
+        var(--red-border);
+
+}
+
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.main-container {
+
+    width:
+        100%;
+
+    max-width:
+        1250px;
+
+    margin:
+        0 auto;
+
+    padding:
+        40px 25px 60px;
+
+}
+
+
+/* =========================================================
+   CABEÇALHO DA PÁGINA
+========================================================= */
+
+.page-header {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap:
+        20px;
+
+    margin-bottom:
+        30px;
+
+}
+
+
+.page-header h1 {
+
+    font-size:
+        30px;
+
+    line-height:
+        1.2;
+
+    margin-bottom:
+        7px;
+
+}
+
+
+.page-header p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+
+    background:
+        var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        18px;
+
+    box-shadow:
+        var(--shadow-small);
+
+}
+
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.message {
+
+    width:
+        100%;
+
+    padding:
+        14px 16px;
+
+    border-radius:
+        11px;
+
+    margin-bottom:
+        20px;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+
+}
+
+
+.message.error {
+
+    background:
+        var(--red-light);
+
+    color:
+        #b91c1c;
+
+    border:
+        1px solid var(--red-border);
+
+}
+
+
+.message.success {
+
+    background:
+        var(--green-light);
+
+    color:
+        #15803d;
+
+    border:
+        1px solid var(--green-border);
+
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-page {
+
+    min-height:
+        100vh;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #faf5ff 0%,
+            #f5f7fb 50%,
+            #ffffff 100%
+        );
+
+}
+
+
+.login-container {
+
+    width:
+        100%;
+
+    max-width:
+        430px;
+
+}
+
+
+.login-logo {
+
+    width:
+        72px;
+
+    height:
+        72px;
+
+    margin:
+        0 auto 20px;
+
+    border-radius:
+        20px;
+
+    background:
+        var(--primary-light);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        34px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(124, 58, 237, .12);
+
+}
+
+
+.login-title {
+
+    text-align:
+        center;
+
+    margin-bottom:
+        30px;
+
+}
+
+
+.login-title h1 {
+
+    font-size:
+        27px;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.login-title p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+
+}
+
+
+.login-card {
+
+    background:
+        var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        20px;
+
+    padding:
+        30px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.login-card h2 {
+
+    font-size:
+        20px;
+
+    margin-bottom:
+        6px;
+
+}
+
+
+.login-card > p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+/* =========================================================
+   FORMULÁRIOS
+========================================================= */
+
+.form {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        18px;
+
+}
+
+
+.form-field {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+}
+
+
+.form-field label {
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+
+    width:
+        100%;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
+
+    background:
+        var(--white);
+
+    color:
+        var(--text);
+
+    outline:
+        none;
+
+    transition:
+        .2s;
+
+}
+
+
+.form-field input {
+
+    height:
+        50px;
+
+    padding:
+        0 14px;
+
+    font-size:
+        15px;
+
+}
+
+
+.form-field textarea {
+
+    min-height:
+        110px;
+
+    resize:
+        vertical;
+
+    padding:
+        13px 14px;
+
+    font-size:
+        14px;
+
+}
+
+
+.form-field select {
+
+    height:
+        50px;
+
+    padding:
+        0 14px;
+
+}
+
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+
+    color:
+        #a3a3a3;
+
+}
+
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(124, 58, 237, .10);
+
+}
+
+
+/* =========================================================
+   BOTÃO PRIMÁRIO
+========================================================= */
+
+.primary-button {
+
+    width:
+        100%;
+
+    height:
+        50px;
+
+    border:
+        none;
+
+    border-radius:
+        11px;
+
+    background:
+        var(--primary);
+
+    color:
+        white;
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    transition:
+        .2s;
+
+}
+
+
+.primary-button:hover {
+
+    background:
+        var(--primary-dark);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.primary-button:disabled {
+
+    opacity:
+        .7;
+
+    cursor:
+        wait;
+
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.secondary-button {
+
+    height:
+        50px;
+
+    padding:
+        0 22px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    transition:
+        .2s;
+
+}
+
+
+.secondary-button:hover {
+
+    background:
+        #f5f5f5;
+
+}
+
+
+.save-button {
+
+    min-width:
+        190px;
+
+    height:
+        50px;
+
+    padding:
+        0 22px;
+
+    border:
+        none;
+
+    border-radius:
+        11px;
+
+    background:
+        var(--primary);
+
+    color:
+        white;
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        10px;
+
+    transition:
+        .2s;
+
+}
+
+
+.save-button:hover {
+
+    background:
+        var(--primary-dark);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.save-button:disabled {
+
+    opacity:
+        .7;
+
+    cursor:
+        wait;
+
+    transform:
+        none;
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading-spinner {
+
+    width:
+        19px;
+
+    height:
+        19px;
+
+    border:
+        3px solid
+        rgba(255, 255, 255, .4);
+
+    border-top-color:
+        white;
+
+    border-radius:
+        50%;
+
+    animation:
+        spin .8s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   LISTA DE MÁQUINAS
+========================================================= */
+
+.machines-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        20px;
+
+}
+
+
+.machine-card {
+
+    background:
+        var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        18px;
+
+    overflow:
+        hidden;
+
+    cursor:
+        pointer;
+
+    transition:
+        .2s;
+
+    box-shadow:
+        var(--shadow-small);
+
+}
+
+
+.machine-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        #c4b5fd;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, .08);
+
+}
+
+
+.machine-image {
+
+    height:
+        190px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #faf5ff,
+            #f5f3ff
+        );
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.machine-image img {
+
+    max-height:
+        170px;
+
+    max-width:
+        90%;
+
+    object-fit:
+        contain;
+
+}
+
+
+.machine-placeholder {
+
+    font-size:
+        80px;
+
+}
+
+
+.machine-content {
+
+    padding:
+        20px;
+
+}
+
+
+.machine-content h3 {
+
+    font-size:
+        18px;
+
+    margin-bottom:
+        7px;
+
+}
+
+
+.machine-content p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.machine-footer {
+
+    margin-top:
+        18px;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+}
+
+
+.machine-status {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    padding:
+        6px 10px;
+
+    border-radius:
+        20px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+}
+
+
+.machine-status.online {
+
+    background:
+        var(--green-light);
+
+    color:
+        var(--green);
+
+}
+
+
+.machine-status.offline {
+
+    background:
+        var(--red-light);
+
+    color:
+        var(--red);
+
+}
+
+
+.status-dot {
+
+    width:
+        7px;
+
+    height:
+        7px;
+
+    border-radius:
+        50%;
+
+    background:
+        currentColor;
+
+}
+
+
+/* =========================================================
+   PAINEL DA MÁQUINA
+========================================================= */
+
+.machine-header-card {
+
+    background:
+        var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        18px;
+
+    padding:
+        25px;
+
+    margin-bottom:
+        20px;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap:
+        20px;
+
+}
+
+
+.machine-header-info {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        15px;
+
+}
+
+
+.machine-header-icon {
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    border-radius:
+        15px;
+
+    background:
+        var(--primary-light);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        28px;
+
+}
+
+
+.machine-header-info h2 {
+
+    font-size:
+        21px;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.machine-header-info p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+}
+
+
+/* =========================================================
+   CONTROLES
+========================================================= */
+
+.controls-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap:
+        18px;
+
+}
+
+
+.control-card {
+
+    background:
+        var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        16px;
+
+    padding:
+        20px;
+
+}
+
+
+.control-card h3 {
+
+    font-size:
+        14px;
+
+    margin-bottom:
+        7px;
+
+}
+
+
+.control-card p {
+
+    font-size:
+        12px;
+
+    color:
+        var(--muted);
+
+}
+
+
+/* =========================================================
+   DADOS
+========================================================= */
+
+.data-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        18px;
+
+}
+
+
+.data-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        15px;
+
+    padding:
+        20px;
+
+}
+
+
+.data-card-title {
+
+    color:
+        var(--muted);
+
+    font-size:
+        12px;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.data-card-value {
+
+    font-size:
+        22px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   EDITAR MÁQUINA
+========================================================= */
+
+.edit-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        20px;
+
+    overflow:
+        hidden;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.edit-section {
+
+    padding:
+        30px;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+.edit-section-title {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        14px;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+.edit-section-icon {
+
+    width:
+        46px;
+
+    height:
+        46px;
+
+    border-radius:
+        13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary-light);
+
+    font-size:
+        21px;
+
+}
+
+
+.edit-section-title h2 {
+
+    font-size:
+        19px;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.edit-section-title p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.form-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap:
+        20px;
+
+}
+
+
+/* =========================================================
+   MONEY
+========================================================= */
+
+.money-input {
+
+    width:
+        100%;
+
+    height:
+        50px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
+
+    overflow:
+        hidden;
+
+    background:
+        white;
+
+}
+
+
+.money-input:focus-within {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(124, 58, 237, .10);
+
+}
+
+
+.money-input span {
+
+    height:
+        100%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    padding:
+        0 13px;
+
+    background:
+        #f9fafb;
+
+    border-right:
+        1px solid var(--border);
+
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+}
+
+
+.money-input input {
+
+    flex:
+        1;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    border:
+        0;
+
+    outline:
+        none;
+
+    padding:
+        0 13px;
+
+    font-size:
+        15px;
+
+}
+
+
+/* =========================================================
+   ESTOQUES
+========================================================= */
+
+.stock-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap:
+        15px;
+
+}
+
+
+.stock-field {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+}
+
+
+.stock-field label {
+
+    display:
+        block;
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.stock-field input {
+
+    width:
+        100%;
+
+    height:
+        50px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
+
+    padding:
+        0 14px;
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    text-align:
+        center;
+
+    font-size:
+        17px;
+
+    font-weight:
+        600;
+
+    outline:
+        none;
+
+}
+
+
+.stock-field input:focus {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(124, 58, 237, .10);
+
+}
+
+
+/* =========================================================
+   FOOTER EDITAR
+========================================================= */
+
+.edit-footer {
+
+    display:
+        flex;
+
+    justify-content:
+        flex-end;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    padding:
+        22px 30px;
+
+    background:
+        #fafafa;
+
+}
+
+
+/* =========================================================
+   LOADING CENTRAL
+========================================================= */
+
+.loading-container {
+
+    min-height:
+        250px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex-direction:
+        column;
+
+    gap:
+        15px;
+
+    color:
+        var(--muted);
+
+}
+
+
+.loading-spinner-dark {
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    border:
+        4px solid
+        #e5e7eb;
+
+    border-top-color:
+        var(--primary);
+
+    border-radius:
+        50%;
+
+    animation:
+        spin .8s linear infinite;
+
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.empty-state {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        18px;
+
+    padding:
+        60px 30px;
+
+    text-align:
+        center;
+
+}
+
+
+.empty-state-icon {
+
+    font-size:
+        50px;
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.empty-state h2 {
+
+    font-size:
+        20px;
+
+    margin-bottom:
+        7px;
+
+}
+
+
+.empty-state p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVO TABLET
+========================================================= */
+
+@media (
+    max-width: 1000px
+) {
+
+    .machines-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .controls-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .data-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .stock-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVO MOBILE
+========================================================= */
+
+@media (
+    max-width: 700px
+) {
+
+    .topbar {
+
+        height:
+            68px;
+
+        padding:
+            0 15px;
+
+    }
+
+
+    .main-container {
+
+        padding:
+            25px 15px 40px;
+
+    }
+
+
+    .page-header {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        margin-bottom:
+            22px;
+
+    }
+
+
+    .page-header h1 {
+
+        font-size:
+            25px;
+
+    }
+
+
+    .machines-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .controls-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .data-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .form-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .stock-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .edit-section {
+
+        padding:
+            22px;
+
+    }
+
+
+    .edit-footer {
+
+        padding:
+            18px;
+
+        flex-direction:
+            column-reverse;
+
+    }
+
+
+    .secondary-button,
+    .save-button {
+
+        width:
+            100%;
+
+    }
+
+
+    .machine-header-card {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVO CELULAR PEQUENO
+========================================================= */
+
+@media (
+    max-width: 450px
+) {
+
+    .topbar {
+
+        padding:
+            0 10px;
+
+    }
+
+
+    .topbar-left {
+
+        gap:
+            7px;
+
+    }
+
+
+    .small-logo {
+
+        width:
+            38px;
+
+        height:
+            38px;
+
+        font-size:
+            18px;
+
+    }
+
+
+    .topbar-info strong {
+
+        font-size:
+            13px;
+
+    }
+
+
+    .topbar-info span {
+
+        font-size:
+            10px;
+
+    }
+
+
+    .logout-button {
+
+        height:
+            38px;
+
+        padding:
+            0 12px;
+
+        font-size:
+            12px;
+
+    }
+
+
+    .back-button {
+
+        width:
+            38px;
+
+        height:
+            38px;
+
+    }
+
+
+    .stock-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .login-page {
+
+        padding:
+            15px;
+
+    }
+
+
+    .login-card {
+
+        padding:
+            22px;
+
+    }
+
+
+    .login-title h1 {
+
+        font-size:
+            24px;
+
+    }
+
+
+    .edit-section-title {
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .edit-section-icon {
+
+        flex-shrink:
+            0;
+
+    }
+
+}

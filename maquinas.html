@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Máquinas - Painel Perfume</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <div class="small-logo">
+            💎
+        </div>
+
+        <div class="topbar-info">
+
+            <strong>
+                Painel Perfume
+            </strong>
+
+            <span id="usuarioNome">
+                Máquinas
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+    >
+        Sair
+    </button>
+
+</header>
+
+
+
+<main class="main-container">
+
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Minhas máquinas
+            </h1>
+
+            <p>
+                Selecione uma máquina para acessar o painel.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        id="mensagem"
+        class="message error hidden"
+    ></div>
+
+
+    <div
+        id="loading"
+        class="loading-container"
+    >
+
+        <div class="loading-spinner-dark"></div>
+
+        <span>
+            Carregando máquinas...
+        </span>
+
+    </div>
+
+
+    <div
+        id="machinesGrid"
+        class="machines-grid"
+    ></div>
+
+
+    <div
+        id="emptyState"
+        class="empty-state hidden"
+    >
+
+        <div class="empty-state-icon">
+            🧴
+        </div>
+
+        <h2>
+            Nenhuma máquina encontrada
+        </h2>
+
+        <p>
+            Não existem máquinas vinculadas a esta conta.
+        </p>
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+
+const API =
+    "https://perfume-52a9962704e2.herokuapp.com";
+
+
+const token =
+    localStorage.getItem("token");
+
+
+/*
+ * SE NÃO TIVER TOKEN,
+ * VOLTA PARA O LOGIN
+ */
+
+if (!token) {
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/*
+ * ELEMENTOS
+ */
+
+const grid =
+    document.getElementById(
+        "machinesGrid"
+    );
+
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+
+const emptyState =
+    document.getElementById(
+        "emptyState"
+    );
+
+
+const mensagem =
+    document.getElementById(
+        "mensagem"
+    );
+
+
+/*
+ * USUÁRIO
+ */
+
+try {
+
+    const usuario =
+        JSON.parse(
+            localStorage.getItem(
+                "usuario"
+            )
+        );
+
+
+    if (usuario && usuario.name) {
+
+        document.getElementById(
+            "usuarioNome"
+        ).textContent =
+            usuario.name;
+
+    }
+
+} catch (erro) {
+
+    console.error(
+        erro
+    );
+
+}
+
+
+/*
+ * ESCAPA HTML
+ */
+
+function escapeHTML(valor) {
+
+    if (
+        valor === null ||
+        valor === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(valor)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/*
+ * CRIA CARD DA MÁQUINA
+ */
+
+function criarMaquinaCard(
+    maquina
+) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "machine-card";
+
+
+    const online =
+        String(
+            maquina.status || ""
+        ).toUpperCase() ===
+        "ONLINE";
+
+
+    card.innerHTML = `
+
+        <div class="machine-image">
+
+            <div class="machine-placeholder">
+                🧴
+            </div>
+
+        </div>
+
+
+        <div class="machine-content">
+
+            <h3>
+                ${escapeHTML(
+                    maquina.nome ||
+                    "Máquina sem nome"
+                )}
+            </h3>
+
+
+            <p>
+                ${escapeHTML(
+                    maquina.descricao ||
+                    "Máquina de perfume"
+                )}
+            </p>
+
+
+            <div class="machine-footer">
+
+                <span
+                    class="machine-status ${
+                        online
+                            ? "online"
+                            : "offline"
+                    }"
+                >
+
+                    <span class="status-dot"></span>
+
+                    ${
+                        online
+                            ? "ONLINE"
+                            : "OFFLINE"
+                    }
+
+                </span>
+
+
+                <span>
+                    →
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /*
+     * QUANDO CLICAR NA MÁQUINA
+     */
+
+    card.addEventListener(
+        "click",
+        function() {
+
+            localStorage.setItem(
+                "maquinaSelecionada",
+                JSON.stringify(
+                    maquina
+                )
+            );
+
+
+            window.location.href =
+                "maquina.html";
+
+        }
+    );
+
+
+    return card;
+
+}
+
+
+/*
+ * CARREGAR MÁQUINAS
+ */
+
+async function carregarMaquinas() {
+
+    loading.classList.remove(
+        "hidden"
+    );
+
+
+    grid.innerHTML = "";
+
+
+    emptyState.classList.add(
+        "hidden"
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                API + "/maquinas",
+                {
+
+                    method:
+                        "GET",
+
+                    headers: {
+
+                        "x-access-token":
+                            token,
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            if (
+                response.status ===
+                401
+            ) {
+
+                localStorage.removeItem(
+                    "token"
+                );
+
+                localStorage.removeItem(
+                    "usuario"
+                );
+
+                window.location.href =
+                    "index.html";
+
+                return;
+
+            }
+
+
+            throw new Error(
+                "Erro HTTP " +
+                response.status
+            );
+
+        }
+
+
+        const maquinas =
+            await response.json();
+
+
+        console.log(
+            "Máquinas:",
+            maquinas
+        );
+
+
+        if (
+            !Array.isArray(
+                maquinas
+            ) ||
+            maquinas.length === 0
+        ) {
+
+            emptyState.classList.remove(
+                "hidden"
+            );
+
+            return;
+
+        }
+
+
+        maquinas.forEach(
+            function(maquina) {
+
+                grid.appendChild(
+                    criarMaquinaCard(
+                        maquina
+                    )
+                );
+
+            }
+        );
+
+
+    } catch (erro) {
+
+        console.error(
+            erro
+        );
+
+
+        mensagem.textContent =
+            "Não foi possível carregar as máquinas.";
+
+
+        mensagem.classList.remove(
+            "hidden"
+        );
+
+
+    } finally {
+
+        loading.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+/*
+ * LOGOUT
+ */
+
+document.getElementById(
+    "logoutButton"
+).addEventListener(
+    "click",
+    function() {
+
+        localStorage.removeItem(
+            "token"
+        );
+
+        localStorage.removeItem(
+            "usuario"
+        );
+
+        localStorage.removeItem(
+            "maquinaSelecionada"
+        );
+
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+
+/*
+ * INICIAR
+ */
+
+carregarMaquinas();
+
+</script>
+
+
+</body>
+
+</html>

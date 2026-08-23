@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Máquina - Painel Perfume</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* =====================================================
+           FUNDO
+        ===================================================== */
+
+        body {
+            background:
+                radial-gradient(
+                    circle at top right,
+                    #f3e8ff 0%,
+                    #f8fafc 35%,
+                    #f5f7fb 100%
+                );
+        }
+
+
+        /* =====================================================
+           CABEÇALHO
+        ===================================================== */
+
+        .machine-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .machine-title-area h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #171717;
+            margin-bottom: 6px;
+        }
+
+        .machine-title-area p {
+            color: #737373;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           CARD TOTAL
+        ===================================================== */
+
+        .total-card {
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6d28d9,
+                    #7c3aed 50%,
+                    #9333ea
+                );
+
+            border-radius: 22px;
+
+            padding: 25px 28px;
+
+            margin-bottom: 25px;
+
+            color: white;
+
+            box-shadow:
+                0 15px 40px
+                rgba(124, 58, 237, .22);
+        }
+
+        .total-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -60px;
+            top: -70px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.10);
+        }
+
+        .total-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .total-label {
+            font-size: 13px;
+            opacity: .85;
+            margin-bottom: 6px;
+        }
+
+        .total-value {
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .total-description {
+            margin-top: 9px;
+            font-size: 12px;
+            opacity: .8;
+        }
+
+
+        /* =====================================================
+           FRASCOS
+        ===================================================== */
+
+        .perfumes-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 20px;
+
+            margin-top: 10px;
+        }
+
+
+        .perfume-card {
+
+            position: relative;
+
+            background:
+                rgba(255,255,255,.95);
+
+            border:
+                1px solid rgba(229,231,235,.9);
+
+            border-radius: 22px;
+
+            padding:
+                24px 15px 22px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0,0,0,.055);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+        }
+
+
+        .perfume-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                #c4b5fd;
+
+            box-shadow:
+                0 18px 40px
+                rgba(124,58,237,.12);
+        }
+
+
+        .perfume-card h3 {
+
+            font-size:
+                15px;
+
+            font-weight:
+                800;
+
+            color:
+                #262626;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        /* =====================================================
+           ÁREA DO FRASCO
+        ===================================================== */
+
+        .bottle-area {
+
+            height:
+                235px;
+
+            display:
+                flex;
+
+            align-items:
+                flex-end;
+
+            justify-content:
+                center;
+
+            position:
+                relative;
+        }
+
+
+        /* =====================================================
+           FRASCO
+        ===================================================== */
+
+        .bottle {
+
+            width:
+                105px;
+
+            height:
+                180px;
+
+            position:
+                relative;
+
+            border:
+                3px solid #d4d4d8;
+
+            border-radius:
+                18px 18px 25px 25px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.92),
+                    rgba(245,245,245,.30),
+                    rgba(255,255,255,.90)
+                );
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                inset 8px 0 15px
+                rgba(255,255,255,.8),
+
+                inset -8px 0 15px
+                rgba(0,0,0,.05),
+
+                0 10px 25px
+                rgba(0,0,0,.10);
+        }
+
+
+        /* =====================================================
+           PESCOÇO
+        ===================================================== */
+
+        .bottle-neck {
+
+            position:
+                absolute;
+
+            width:
+                42px;
+
+            height:
+                28px;
+
+            top:
+                -29px;
+
+            left:
+                50%;
+
+            transform:
+                translateX(-50%);
+
+            border:
+                3px solid #d4d4d8;
+
+            border-bottom:
+                none;
+
+            border-radius:
+                8px 8px 0 0;
+
+            background:
+                rgba(255,255,255,.85);
+        }
+
+
+        /* =====================================================
+           TAMPA
+        ===================================================== */
+
+        .bottle-cap {
+
+            position:
+                absolute;
+
+            width:
+                48px;
+
+            height:
+                18px;
+
+            top:
+                -46px;
+
+            left:
+                50%;
+
+            transform:
+                translateX(-50%);
+
+            border-radius:
+                5px 5px 3px 3px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c4b5fd,
+                    #7c3aed,
+                    #c4b5fd
+                );
+
+            box-shadow:
+                0 4px 8px
+                rgba(0,0,0,.15);
+        }
+
+
+        /* =====================================================
+           LÍQUIDO
+        ===================================================== */
+
+        .bottle-liquid {
+
+            position:
+                absolute;
+
+            left:
+                0;
+
+            bottom:
+                0;
+
+            width:
+                100%;
+
+            height:
+                0%;
+
+            transition:
+                height 1s ease;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #d8b4fe 0%,
+                    #a855f7 50%,
+                    #7e22ce 100%
+                );
+
+            border-radius:
+                0 0 20px 20px;
+        }
+
+
+        .bottle-liquid::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            width:
+                100%;
+
+            height:
+                8px;
+
+            background:
+                rgba(255,255,255,.35);
+
+            border-radius:
+                50%;
+        }
+
+
+        /* =====================================================
+           BRILHO
+        ===================================================== */
+
+        .bottle-shine {
+
+            position:
+                absolute;
+
+            left:
+                13px;
+
+            top:
+                15px;
+
+            width:
+                10px;
+
+            height:
+                130px;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(255,255,255,.65);
+
+            z-index:
+                5;
+
+            pointer-events:
+                none;
+        }
+
+
+        /* =====================================================
+           ESTOQUE
+        ===================================================== */
+
+        .stock-number {
+
+            margin-top:
+                15px;
+
+            font-size:
+                27px;
+
+            font-weight:
+                900;
+
+            color:
+                #171717;
+        }
+
+
+        .stock-label {
+
+            font-size:
+                12px;
+
+            color:
+                #737373;
+
+            margin-top:
+                4px;
+        }
+
+
+        .stock-percent {
+
+            display:
+                inline-block;
+
+            margin-top:
+                10px;
+
+            padding:
+                6px 11px;
+
+            border-radius:
+                20px;
+
+            background:
+                #f3e8ff;
+
+            color:
+                #7c3aed;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+        }
+
+
+        /* =====================================================
+           PAGAMENTOS
+        ===================================================== */
+
+        .payments-section {
+
+            margin-top:
+                35px;
+        }
+
+
+        .payments-card {
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius:
+                20px;
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0,0,0,.05);
+        }
+
+
+        .payments-header {
+
+            padding:
+                22px 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+        }
+
+
+        .payments-header h2 {
+
+            font-size:
+                19px;
+
+            font-weight:
+                800;
+        }
+
+
+        .payments-count {
+
+            background:
+                #f3e8ff;
+
+            color:
+                #7c3aed;
+
+            padding:
+                7px 12px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+        }
+
+
+        .table-container {
+
+            width:
+                100%;
+
+            overflow-x:
+                auto;
+        }
+
+
+        .payments-table {
+
+            width:
+                100%;
+
+            border-collapse:
+                collapse;
+
+            min-width:
+                850px;
+        }
+
+
+        .payments-table th {
+
+            text-align:
+                left;
+
+            padding:
+                15px 18px;
+
+            background:
+                #fafafa;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            color:
+                #525252;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+        }
+
+
+        .payments-table td {
+
+            padding:
+                16px 18px;
+
+            border-bottom:
+                1px solid #f0f0f0;
+
+            font-size:
+                13px;
+
+            color:
+                #404040;
+
+            vertical-align:
+                middle;
+        }
+
+
+        .payments-table tbody tr:hover {
+
+            background:
+                #faf5ff;
+        }
+
+
+        .payments-table tbody tr:last-child td {
+
+            border-bottom:
+                none;
+        }
+
+
+        .payment-value {
+
+            font-weight:
+                800;
+
+            color:
+                #171717;
+        }
+
+
+        .payment-status {
+
+            display:
+                inline-block;
+
+            padding:
+                5px 10px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+        }
+
+
+        .payment-status.estornado {
+
+            background:
+                #fef2f2;
+
+            color:
+                #dc2626;
+        }
+
+
+        .payment-status.nao-estornado {
+
+            background:
+                #f0fdf4;
+
+            color:
+                #16a34a;
+        }
+
+
+        .empty-payments,
+        .loading-payments {
+
+            padding:
+                50px 20px !important;
+
+            text-align:
+                center;
+
+            color:
+                #737373 !important;
+
+            font-size:
+                14px;
+        }
+
+
+        /* =====================================================
+           ERRO
+        ===================================================== */
+
+        .api-error {
+
+            margin-top:
+                25px;
+
+            padding:
+                15px;
+
+            border-radius:
+                12px;
+
+            background:
+                #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+            color:
+                #b91c1c;
+
+            font-size:
+                14px;
+
+            display:
+                none;
+        }
+
+
+        /* =====================================================
+           RESPONSIVO
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .perfumes-container {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .machine-page-header {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+            .machine-title-area h1 {
+
+                font-size:
+                    25px;
+            }
+
+            .perfumes-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap:
+                    12px;
+            }
+
+            .perfume-card {
+
+                padding:
+                    20px 10px;
+            }
+
+            .bottle {
+
+                width:
+                    85px;
+
+                height:
+                    155px;
+            }
+
+            .bottle-area {
+
+                height:
+                    210px;
+            }
+
+            .total-value {
+
+                font-size:
+                    32px;
+            }
+
+            .payments-header {
+
+                padding:
+                    18px;
+            }
+        }
+
+
+        @media (max-width: 430px) {
+
+            .perfumes-container {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .perfume-card {
+
+                max-width:
+                    320px;
+
+                width:
+                    100%;
+
+                margin:
+                    0 auto;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOPO
+===================================================== -->
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <button
+            type="button"
+            id="voltarButton"
+            class="back-button"
+        >
+            ←
+        </button>
+
+
+        <div class="small-logo">
+            💎
+        </div>
+
+
+        <div class="topbar-info">
+
+            <strong>
+                Painel Perfume
+            </strong>
+
+            <span id="nomeMaquinaTop">
+                Máquina
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+    >
+        Sair
+    </button>
+
+</header>
+
+
+<!-- =====================================================
+     CONTEÚDO
+===================================================== -->
+
+<main class="main-container">
+
+
+    <!-- CABEÇALHO -->
+
+    <div class="machine-page-header">
+
+        <div class="machine-title-area">
+
+            <h1 id="tituloMaquina">
+                Máquina
+            </h1>
+
+            <p>
+                Controle de estoque e pagamentos
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            id="btnEditar"
+            class="save-button"
+        >
+            ✏️ Editar máquina
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         TOTAL
+    ================================================== -->
+
+    <div class="total-card">
+
+        <div class="total-card-content">
+
+            <div class="total-label">
+                Valor total
+            </div>
+
+            <div
+                class="total-value"
+                id="totalValor"
+            >
+                R$ 0,00
+            </div>
+
+            <div class="total-description">
+                Total retornado pela máquina
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FRASCOS
+    ================================================== -->
+
+    <div class="perfumes-container">
+
+
+        <!-- PERFUME 1 -->
+
+        <div class="perfume-card">
+
+            <h3>
+                Perfume 1
+            </h3>
+
+            <div class="bottle-area">
+
+                <div class="bottle">
+
+                    <div class="bottle-neck"></div>
+
+                    <div class="bottle-cap"></div>
+
+                    <div
+                        class="bottle-liquid"
+                        id="liquid1"
+                    ></div>
+
+                    <div class="bottle-shine"></div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="stock-number"
+                id="stock1"
+            >
+                0
+            </div>
+
+            <div class="stock-label">
+                borrifadas disponíveis
+            </div>
+
+            <div
+                class="stock-percent"
+                id="percent1"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <!-- PERFUME 2 -->
+
+        <div class="perfume-card">
+
+            <h3>
+                Perfume 2
+            </h3>
+
+            <div class="bottle-area">
+
+                <div class="bottle">
+
+                    <div class="bottle-neck"></div>
+
+                    <div class="bottle-cap"></div>
+
+                    <div
+                        class="bottle-liquid"
+                        id="liquid2"
+                    ></div>
+
+                    <div class="bottle-shine"></div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="stock-number"
+                id="stock2"
+            >
+                0
+            </div>
+
+            <div class="stock-label">
+                borrifadas disponíveis
+            </div>
+
+            <div
+                class="stock-percent"
+                id="percent2"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <!-- PERFUME 3 -->
+
+        <div class="perfume-card">
+
+            <h3>
+                Perfume 3
+            </h3>
+
+            <div class="bottle-area">
+
+                <div class="bottle">
+
+                    <div class="bottle-neck"></div>
+
+                    <div class="bottle-cap"></div>
+
+                    <div
+                        class="bottle-liquid"
+                        id="liquid3"
+                    ></div>
+
+                    <div class="bottle-shine"></div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="stock-number"
+                id="stock3"
+            >
+                0
+            </div>
+
+            <div class="stock-label">
+                borrifadas disponíveis
+            </div>
+
+            <div
+                class="stock-percent"
+                id="percent3"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <!-- PERFUME 4 -->
+
+        <div class="perfume-card">
+
+            <h3>
+                Perfume 4
+            </h3>
+
+            <div class="bottle-area">
+
+                <div class="bottle">
+
+                    <div class="bottle-neck"></div>
+
+                    <div class="bottle-cap"></div>
+
+                    <div
+                        class="bottle-liquid"
+                        id="liquid4"
+                    ></div>
+
+                    <div class="bottle-shine"></div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="stock-number"
+                id="stock4"
+            >
+                0
+            </div>
+
+            <div class="stock-label">
+                borrifadas disponíveis
+            </div>
+
+            <div
+                class="stock-percent"
+                id="percent4"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <!-- PERFUME 5 -->
+
+        <div class="perfume-card">
+
+            <h3>
+                Perfume 5
+            </h3>
+
+            <div class="bottle-area">
+
+                <div class="bottle">
+
+                    <div class="bottle-neck"></div>
+
+                    <div class="bottle-cap"></div>
+
+                    <div
+                        class="bottle-liquid"
+                        id="liquid5"
+                    ></div>
+
+                    <div class="bottle-shine"></div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="stock-number"
+                id="stock5"
+            >
+                0
+            </div>
+
+            <div class="stock-label">
+                borrifadas disponíveis
+            </div>
+
+            <div
+                class="stock-percent"
+                id="percent5"
+            >
+                0%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PAGAMENTOS
+    ================================================== -->
+
+    <section class="payments-section">
+
+        <div class="payments-card">
+
+            <div class="payments-header">
+
+                <h2>
+                    Pagamentos
+                </h2>
+
+                <span
+                    id="paymentsCount"
+                    class="payments-count"
+                >
+                    0 pagamentos
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="payments-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Data
+                            </th>
+
+                            <th>
+                                Valor
+                            </th>
+
+                            <th>
+                                MercadoPagoId
+                            </th>
+
+                            <th>
+                                Tipo
+                            </th>
+
+                            <th>
+                                Estornado
+                            </th>
+
+                            <th>
+                                Motivo do estorno
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="paymentsBody">
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="loading-payments"
+                            >
+                                Carregando pagamentos...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ERRO -->
+
+    <div
+        id="apiError"
+        class="api-error"
+    ></div>
+
+
+</main>
+
+
+<script>
+
+    /* =====================================================
+       CONFIGURAÇÃO
+    ===================================================== */
+
+    const API_BASE =
+        "https://perfume-52a9962704e2.herokuapp.com";
+
+
+    const token =
+        localStorage.getItem("token");
+
+
+    /* =====================================================
+       VERIFICAR LOGIN
+    ===================================================== */
+
+    if (!token) {
+
+        window.location.href =
+            "index.html";
+
+    }
+
+
+    /* =====================================================
+       MÁQUINA SELECIONADA
+    ===================================================== */
+
+    const maquinaSalva =
+        localStorage.getItem(
+            "maquinaSelecionada"
+        );
+
+
+    if (!maquinaSalva) {
+
+        window.location.href =
+            "maquinas.html";
+
+    }
+
+
+    let maquina;
+
+
+    try {
+
+        maquina =
+            JSON.parse(
+                maquinaSalva
+            );
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao ler máquina:",
+            erro
+        );
+
+        localStorage.removeItem(
+            "maquinaSelecionada"
+        );
+
+        window.location.href =
+            "maquinas.html";
+    }
+
+
+    /* =====================================================
+       MOSTRAR NOME
+    ===================================================== */
+
+    document.getElementById(
+        "nomeMaquinaTop"
+    ).textContent =
+        maquina.nome ||
+        "Máquina";
+
+
+    document.getElementById(
+        "tituloMaquina"
+    ).textContent =
+        maquina.nome ||
+        "Máquina";
+
+
+    /* =====================================================
+       FRASCO
+       1500 = 100%
+    ===================================================== */
+
+    function atualizarFrasco(
+        numero,
+        estoque
+    ) {
+
+        let valor =
+            Number(estoque);
+
+
+        if (
+            isNaN(valor) ||
+            valor < 0
+        ) {
+
+            valor = 0;
+
+        }
+
+
+        const capacidade =
+            1500;
+
+
+        let porcentagem =
+            (valor / capacidade) * 100;
+
+
+        if (
+            porcentagem > 100
+        ) {
+
+            porcentagem = 100;
+
+        }
+
+
+        if (
+            porcentagem < 0
+        ) {
+
+            porcentagem = 0;
+
+        }
+
+
+        const liquid =
+            document.getElementById(
+                "liquid" + numero
+            );
+
+
+        const stock =
+            document.getElementById(
+                "stock" + numero
+            );
+
+
+        const percent =
+            document.getElementById(
+                "percent" + numero
+            );
+
+
+        if (liquid) {
+
+            liquid.style.height =
+                porcentagem + "%";
+
+        }
+
+
+        if (stock) {
+
+            stock.textContent =
+                valor.toLocaleString(
+                    "pt-BR"
+                );
+
+        }
+
+
+        if (percent) {
+
+            percent.textContent =
+                Math.round(
+                    porcentagem
+                ) + "%";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       MOSTRAR ESTOQUES
+    ===================================================== */
+
+    function mostrarEstoques(
+        dados
+    ) {
+
+        /*
+         * IMPORTANTE:
+         *
+         * O estoque 1 é o campo "estoque".
+         *
+         * Não existe "estoque1".
+         */
+
+
+          atualizarFrasco(
+        1,
+        maquina.estoque
+    );
+
+
+        atualizarFrasco(
+            2,
+            dados.estoque2 ??
+            maquina.estoque2 ??
+            0
+        );
+
+
+        atualizarFrasco(
+            3,
+            dados.estoque3 ??
+            maquina.estoque3 ??
+            0
+        );
+
+
+        atualizarFrasco(
+            4,
+            dados.estoque4 ??
+            maquina.estoque4 ??
+            0
+        );
+
+
+        atualizarFrasco(
+            5,
+            dados.estoque5 ??
+            maquina.estoque5 ??
+            0
+        );
+
+    }
+
+
+    /* =====================================================
+       FORMATAR VALOR
+    ===================================================== */
+
+    function formatarValor(
+        valor
+    ) {
+
+        let numero =
+            Number(
+                String(
+                    valor ?? 0
+                ).replace(
+                    ",",
+                    "."
+                )
+            );
+
+
+        if (
+            isNaN(numero)
+        ) {
+
+            numero = 0;
+
+        }
+
+
+        return numero.toLocaleString(
+            "pt-BR",
+            {
+                style:
+                    "currency",
+
+                currency:
+                    "BRL"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       FORMATAR DATA
+    ===================================================== */
+
+    function formatarData(
+        data
+    ) {
+
+        if (!data) {
+
+            return "-";
+
+        }
+
+
+        const dataObj =
+            new Date(data);
+
+
+        if (
+            isNaN(
+                dataObj.getTime()
+            )
+        ) {
+
+            return data;
+
+        }
+
+
+        return dataObj.toLocaleString(
+            "pt-BR"
+        );
+
+    }
+
+
+    /* =====================================================
+       MOSTRAR PAGAMENTOS
+    ===================================================== */
+
+    function mostrarPagamentos(
+        pagamentos
+    ) {
+
+        const tbody =
+            document.getElementById(
+                "paymentsBody"
+            );
+
+
+        const count =
+            document.getElementById(
+                "paymentsCount"
+            );
+
+
+        if (
+            !Array.isArray(
+                pagamentos
+            )
+        ) {
+
+            pagamentos = [];
+
+        }
+
+
+        count.textContent =
+            pagamentos.length +
+            (
+                pagamentos.length === 1
+                    ? " pagamento"
+                    : " pagamentos"
+            );
+
+
+        if (
+            pagamentos.length === 0
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-payments"
+                    >
+                        Nenhum pagamento encontrado.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        tbody.innerHTML =
+            "";
+
+
+        pagamentos.forEach(
+            function (
+                pagamento
+            ) {
+
+                const tr =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                /* DATA */
+
+                const tdData =
+                    document.createElement(
+                        "td"
+                    );
+
+                tdData.textContent =
+                    formatarData(
+                        pagamento.data
+                    );
+
+
+                /* VALOR */
+
+                const tdValor =
+                    document.createElement(
+                        "td"
+                    );
+
+                tdValor.className =
+                    "payment-value";
+
+                tdValor.textContent =
+                    formatarValor(
+                        pagamento.valor
+                    );
+
+
+                /* MERCADO PAGO */
+
+                const tdMercadoPago =
+                    document.createElement(
+                        "td"
+                    );
+
+                tdMercadoPago.textContent =
+                    pagamento.mercadoPagoId ||
+                    "-";
+
+
+                /* TIPO */
+
+                const tdTipo =
+                    document.createElement(
+                        "td"
+                    );
+
+                tdTipo.textContent =
+                    pagamento.tipo ||
+                    "-";
+
+
+                /* ESTORNADO */
+
+                const tdEstornado =
+                    document.createElement(
+                        "td"
+                    );
+
+
+                const status =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                status.className =
+                    "payment-status " +
+                    (
+                        pagamento.estornado
+                            ? "estornado"
+                            : "nao-estornado"
+                    );
+
+
+                status.textContent =
+                    pagamento.estornado
+                        ? "Sim"
+                        : "Não";
+
+
+                tdEstornado.appendChild(
+                    status
+                );
+
+
+                /* MOTIVO */
+
+                const tdMotivo =
+                    document.createElement(
+                        "td"
+                    );
+
+                tdMotivo.textContent =
+                    pagamento.motivoEstorno ||
+                    "-";
+
+
+                tr.appendChild(
+                    tdData
+                );
+
+                tr.appendChild(
+                    tdValor
+                );
+
+                tr.appendChild(
+                    tdMercadoPago
+                );
+
+                tr.appendChild(
+                    tdTipo
+                );
+
+                tr.appendChild(
+                    tdEstornado
+                );
+
+                tr.appendChild(
+                    tdMotivo
+                );
+
+
+                tbody.appendChild(
+                    tr
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       GET PAGAMENTOS
+    ===================================================== */
+
+    async function carregarPagamentos() {
+
+        const maquinaId =
+            maquina.id;
+
+
+        if (!maquinaId) {
+
+            mostrarErro(
+                "Não foi possível identificar o ID da máquina."
+            );
+
+            return;
+
+        }
+
+
+        const url =
+            API_BASE +
+            "/pagamentos/" +
+            encodeURIComponent(
+                maquinaId
+            );
+
+
+        console.log(
+            "GET:",
+            url
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    url,
+                    {
+                        method:
+                            "GET",
+
+                        headers: {
+
+                            "x-access-token":
+                                token,
+
+                            "Accept":
+                                "application/json"
+
+                        }
+                    }
+                );
+
+
+            console.log(
+                "HTTP:",
+                response.status
+            );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Erro HTTP " +
+                    response.status
+                );
+
+            }
+
+
+            const dados =
+                await response.json();
+
+
+            console.log(
+                "Resposta da API:",
+                dados
+            );
+
+
+            /* =================================================
+               TOTAL
+            ================================================= */
+
+            document.getElementById(
+                "totalValor"
+            ).textContent =
+                formatarValor(
+                    dados.total
+                );
+
+
+            /* =================================================
+               ESTOQUES
+               
+               estoque  = perfume 1
+               estoque2 = perfume 2
+               estoque3 = perfume 3
+               estoque4 = perfume 4
+               estoque5 = perfume 5
+            ================================================= */
+
+            mostrarEstoques(
+                dados
+            );
+
+
+            /* =================================================
+               PAGAMENTOS
+            ================================================= */
+
+            mostrarPagamentos(
+                dados.pagamentos
+            );
+
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao buscar dados:",
+                erro
+            );
+
+
+            mostrarErro(
+                "Não foi possível carregar os dados da máquina."
+            );
+
+
+            /*
+             * Caso a API falhe,
+             * usa os dados armazenados da máquina.
+             */
+
+            mostrarEstoques(
+                {}
+            );
+
+
+            mostrarPagamentos(
+                []
+            );
+
+
+            document.getElementById(
+                "totalValor"
+            ).textContent =
+                formatarValor(
+                    0
+                );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       MOSTRAR ERRO
+    ===================================================== */
+
+    function mostrarErro(
+        mensagem
+    ) {
+
+        const elemento =
+            document.getElementById(
+                "apiError"
+            );
+
+
+        elemento.textContent =
+            mensagem;
+
+
+        elemento.style.display =
+            "block";
+
+    }
+
+
+    /* =====================================================
+       BOTÃO EDITAR
+    ===================================================== */
+
+    document.getElementById(
+        "btnEditar"
+    ).addEventListener(
+        "click",
+        function () {
+
+            localStorage.setItem(
+                "maquinaSelecionada",
+                JSON.stringify(
+                    maquina
+                )
+            );
+
+
+            window.location.href =
+                "editar-maquina.html";
+
+        }
+    );
+
+
+    /* =====================================================
+       VOLTAR
+    ===================================================== */
+
+    document.getElementById(
+        "voltarButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "maquinas.html";
+
+        }
+    );
+
+
+    /* =====================================================
+       LOGOUT
+    ===================================================== */
+
+    document.getElementById(
+        "logoutButton"
+    ).addEventListener(
+        "click",
+        function () {
+
+            localStorage.removeItem(
+                "token"
+            );
+
+            localStorage.removeItem(
+                "usuario"
+            );
+
+            localStorage.removeItem(
+                "maquinaSelecionada"
+            );
+
+
+            window.location.href =
+                "index.html";
+
+        }
+    );
+
+
+    /* =====================================================
+       INICIAR
+    ===================================================== */
+
+    carregarPagamentos();
+
+</script>
+
+
+</body>
+
+</html>

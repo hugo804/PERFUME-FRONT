@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Painel Perfume</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-logo">
+            💎
+        </div>
+
+        <div class="login-title">
+
+            <h1>
+                Painel Perfume
+            </h1>
+
+            <p>
+                Acesse o painel de controle da sua máquina
+            </p>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <h2>
+                Entrar
+            </h2>
+
+            <p>
+                Informe seu e-mail e senha para continuar.
+            </p>
+
+
+            <div
+                id="mensagem"
+                class="message error hidden"
+            ></div>
+
+
+            <form
+                id="loginForm"
+                class="form"
+            >
+
+                <div class="form-field">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="seu@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="primary-button"
+                >
+                    Entrar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API =
+    "https://perfume-52a9962704e2.herokuapp.com";
+
+
+const form =
+    document.getElementById("loginForm");
+
+
+const button =
+    document.getElementById("loginButton");
+
+
+const mensagem =
+    document.getElementById("mensagem");
+
+
+form.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+        const senha =
+            document
+                .getElementById("senha")
+                .value;
+
+
+        mensagem.classList.add("hidden");
+
+
+        button.disabled = true;
+
+        button.innerHTML =
+            "Entrando...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/login-cliente",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+                        body: JSON.stringify({
+
+                            email: email,
+
+                            senha: senha
+
+                        })
+
+                    }
+                );
+
+
+            const dados =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    dados.message ||
+                    dados.error ||
+                    "E-mail ou senha inválidos."
+                );
+
+            }
+
+
+            if (!dados.token) {
+
+                throw new Error(
+                    "O servidor não retornou o token."
+                );
+
+            }
+
+
+            /*
+             * SALVA O TOKEN
+             */
+
+            localStorage.setItem(
+                "token",
+                dados.token
+            );
+
+
+            /*
+             * SALVA OS DADOS DO USUÁRIO
+             */
+
+            localStorage.setItem(
+                "usuario",
+                JSON.stringify(dados)
+            );
+
+
+            /*
+             * VAI PARA A LISTA DE MÁQUINAS
+             */
+
+            window.location.href =
+                "maquinas.html";
+
+
+        } catch (erro) {
+
+            console.error(
+                erro
+            );
+
+
+            mensagem.textContent =
+                erro.message ||
+                "Erro ao fazer login.";
+
+
+            mensagem.classList.remove(
+                "hidden"
+            );
+
+
+        } finally {
+
+            button.disabled = false;
+
+            button.innerHTML =
+                "Entrar";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
