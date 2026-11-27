@@ -1,5 +1,5 @@
 const API_URL =
-    "https://perfume-52a9962704e2.herokuapp.com";
+    "https://api.vendpromax.com.br/api";
 
 
 const loginForm =
